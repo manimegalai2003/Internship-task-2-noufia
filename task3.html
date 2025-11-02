@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+        function removeDuplicates(arr) {
+    return [...new Set(arr)];
+}
+
+      let input = prompt("Enter array ");
+      let numbers = input.split(',').map(item => item.trim());
+      let uniqueNumbers = removeDuplicates(numbers);
+      document.write("New Array: " + uniqueNumbers);
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

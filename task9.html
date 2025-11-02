@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Deep Clone </title>
+</head>
+<body>
+ 
+  <button onclick="showClone()">Show Deep Clone Result</button>
+
+  <div id="result"></div>
+
+  <script>
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const original = {
+      name: "Aarav",
+      age: 22,
+      skills: ["Python", "Node.js", "React"],
+      address: { city: "Kochi", country: "India" }
+    };
+
+    function showClone() {
+      const clone = deepClone(original);
+      clone.name = "Diya";
+      clone.address.city = "Bangalore";
+
+      document.getElementById("result").innerHTML = `
+        <h3>Original Object</h3>
+        <pre>${JSON.stringify(original, null, 2)}</pre>
+        <h3>Cloned Object</h3>
+        <pre>${JSON.stringify(clone, null, 2)}</pre>
+      `;
+    }
+  </script>
+</body>
+</html>
+
+</html>
+
+

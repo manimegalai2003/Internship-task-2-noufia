@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+        function myMap(array, callback) {
+    const result = [];
+    for (let i = 0; i < array.length; i++) {
+        result.push(callback(array[i], i, array));
+    }
+    return result;
+}
+
+        // Double numbers
+        const numbers = [1, 2, 3, 4];
+        const doubled = myMap(numbers, num => num * 2);
+        document.write("Original Numbers: " + numbers + "<br>");
+        document.write("Doubled Numbers: " + doubled + "<br><br>");
+
+        // Convert names to uppercase
+        const names = ["Noufiya", "Faiz", "Zain Yazdan"];
+        const uppercased = myMap(names, name => name.toUpperCase());
+        document.write("Array before uppercase: " + names + "<br>");
+        document.write("Uppercased Names: " + uppercased + "<br><br>");
+
+        // Get lengths of words
+        const words = ["javascript", "python", "java"];
+        const lengths = myMap(words, word => word.length);
+        document.write("Words: " + words + "<br>");
+        document.write("Word Lengths: " + lengths + "<br><br>");
+
+        // Square numbers
+        const nums = [1, 2, 3, 4, 5];
+        const squares = myMap(nums, num => num * num);
+        document.write("Original Numbers: " + nums + "<br>");
+        document.write("Squared Numbers: " + squares + "<br>"); 
+    
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
